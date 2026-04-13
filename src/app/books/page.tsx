@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BookOpen, ArrowRight, MessageCircle, Feather, Sparkles, BookMarked } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,21 +36,14 @@ export default function BooksPage() {
                 <div className="relative" style={{ perspective: "1000px" }}>
                   <div className="relative transition-transform duration-700 group-hover:[transform:rotateY(-5deg)]" style={{ transformStyle: "preserve-3d" }}>
                     {/* Book cover */}
-                    <div className="w-56 h-80 md:w-64 md:h-[22rem] bg-gradient-to-br from-primary via-violet-600 to-indigo-700 rounded-r-xl rounded-l-sm shadow-2xl shadow-primary/20 flex flex-col items-center justify-center p-8 relative overflow-hidden">
-                      {/* Texture overlay */}
-                      <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-
-                      <div className="relative text-center text-white space-y-4">
-                        <div className="h-px w-12 bg-white/30 mx-auto" />
-                        <BookOpen className="h-10 w-10 mx-auto opacity-60" />
-                        <div className="space-y-1">
-                          <p className="text-[10px] uppercase tracking-[0.25em] opacity-60">Nsondey Monsengo</p>
-                          <h3 className="text-base font-bold leading-tight">Le Résistantialisme</h3>
-                          <p className="text-xs opacity-70">ou la Philosophie de la Résistance</p>
-                        </div>
-                        <div className="h-px w-12 bg-white/30 mx-auto" />
-                      </div>
-
+                    <div className="w-56 h-80 md:w-64 md:h-[22rem] rounded-r-xl rounded-l-sm shadow-2xl shadow-primary/20 relative overflow-hidden">
+                      <Image
+                        src="/images/book1.jpg"
+                        alt="Le Résistantialisme ou la Philosophie de la Résistance"
+                        fill
+                        className="object-cover"
+                        priority
+                      />
                       {/* Spine highlight */}
                       <div className="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/20 to-transparent" />
                     </div>

@@ -12,7 +12,7 @@ const sampleBook = {
   slug: "le-resistantialisme-philosophie-resistance",
   description:
     "Un ouvrage fondateur qui explore la philosophie de la résistance comme posture intellectuelle et citoyenne. Nsondey Monsengo y développe une réflexion originale sur le rôle de la résistance dans la construction d'une société plus juste, en s'appuyant sur les traditions philosophiques africaines et universelles. Ce livre s'adresse à tous ceux qui croient en la force de la pensée critique comme moteur de transformation sociale. À travers une analyse rigoureuse et des perspectives novatrices, l'auteur invite le lecteur à repenser la résistance non pas comme opposition, mais comme affirmation d'une conscience libre et engagée.",
-  coverImage: null,
+  coverImage: "/images/book1.jpg",
   price: 2500,
   pages: 280,
   isbn: null,

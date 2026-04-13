@@ -214,14 +214,13 @@ export default function Home() {
               <div className="relative">
                 <div className="absolute -inset-8 bg-gradient-to-tr from-primary/10 via-violet-500/5 to-transparent blur-3xl rounded-3xl" />
                 <div className="relative bg-gradient-to-br from-primary/[0.08] via-card to-violet-500/[0.04] rounded-3xl border p-12 md:p-16 shadow-2xl shadow-primary/5">
-                  <div className="w-40 h-56 md:w-48 md:h-64 mx-auto bg-card rounded-xl shadow-2xl border-2 border-border/50 flex flex-col items-center justify-center gap-3 relative overflow-hidden">
-                    <div className="absolute inset-0 shimmer" />
-                    <BookOpen className="h-10 w-10 text-primary/50" />
-                    <div className="px-4 text-center">
-                      <div className="h-1.5 w-20 bg-primary/20 rounded mb-2 mx-auto" />
-                      <div className="h-1 w-14 bg-primary/10 rounded mx-auto" />
-                    </div>
-                    <span className="text-[9px] font-medium text-muted-foreground/50 uppercase tracking-wider mt-2">Nsondey M.</span>
+                  <div className="w-40 h-56 md:w-48 md:h-64 mx-auto rounded-xl shadow-2xl relative overflow-hidden">
+                    <Image
+                      src="/images/book1.jpg"
+                      alt="Le Résistantialisme ou la Philosophie de la Résistance"
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   {/* Decorative elements around book */}
                   <div className="absolute top-6 right-6 w-16 h-16 border border-primary/10 rounded-full" />
