@@ -36,7 +36,7 @@ export default async function BookDetailPage({
   }
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 py-10 sm:py-16">
       <div className="max-w-4xl mx-auto">
         <Button
           variant="ghost"
@@ -46,8 +46,8 @@ export default async function BookDetailPage({
           <ArrowLeft className="mr-2 h-4 w-4" /> Retour aux livres
         </Button>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="relative h-96 bg-muted rounded-lg flex items-center justify-center overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+          <div className="relative h-72 sm:h-96 bg-muted rounded-lg flex items-center justify-center overflow-hidden">
             {book.coverImage ? (
               <Image
                 src={book.coverImage}
@@ -61,7 +61,7 @@ export default async function BookDetailPage({
           </div>
 
           <div className="space-y-4">
-            <h1 className="text-3xl font-bold">{book.title}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold">{book.title}</h1>
             <p className="text-sm text-muted-foreground">
               Par <strong>Nsondey Monsengo</strong>
             </p>
@@ -73,7 +73,7 @@ export default async function BookDetailPage({
                 </span>
               )}
             </div>
-            <p className="text-2xl font-bold text-primary">
+            <p className="text-xl sm:text-2xl font-bold text-primary">
               {formatPrice(book.price)}
             </p>
             <Separator />

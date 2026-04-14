@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -71,18 +72,23 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Page header */}
-      <section className="relative border-b overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="absolute inset-0 noise-texture" />
-        <div className="relative container mx-auto px-4 py-16 md:py-24">
+      {/* Page header — image background */}
+      <section className="relative overflow-hidden -mt-20">
+        <Image
+          src="/images/profil.jpg"
+          alt=""
+          fill
+          className="object-cover blur-[2px] scale-105"
+        />
+        <div className="absolute inset-0 bg-black/70" />
+        <div className="relative container mx-auto px-4 pt-32 pb-12 sm:pt-36 sm:pb-16 md:pb-20">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-sm text-primary mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-sm text-white/90 mb-6">
               <Send className="h-3.5 w-3.5" />
               <span className="font-medium">Restons en contact</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact</h1>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">Contact</h1>
+            <p className="text-lg text-white/60 max-w-xl mx-auto">
               N&apos;hésitez pas à me contacter pour toute collaboration,
               question ou suggestion.
             </p>
@@ -90,10 +96,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-16 md:py-24">
+      <div className="container mx-auto px-4 py-10 sm:py-16 md:py-24">
         <div className="max-w-5xl mx-auto">
           {/* Contact methods grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-16">
             {contactMethods.map((method) => {
               const Wrapper = method.href ? "a" : "div";
               const wrapperProps = method.href
@@ -106,14 +112,14 @@ export default function ContactPage() {
                   className="group block"
                 >
                   <Card className="h-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 border-transparent hover:border-primary/10">
-                    <CardContent className="p-6">
-                      <div className={`h-11 w-11 rounded-xl ${method.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                        <method.icon className="h-5 w-5" />
+                    <CardContent className="p-4 sm:p-6">
+                      <div className={`h-9 w-9 sm:h-11 sm:w-11 rounded-xl ${method.color} flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                        <method.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-xs text-muted-foreground mb-0.5">{method.description}</p>
-                          <p className="text-sm font-semibold">{method.value}</p>
+                          <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5">{method.description}</p>
+                          <p className="text-xs sm:text-sm font-semibold break-all sm:break-normal">{method.value}</p>
                         </div>
                         {method.href && (
                           <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-primary transition-colors shrink-0 mt-1" />
@@ -127,9 +133,9 @@ export default function ContactPage() {
           </div>
 
           {/* Form section */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12">
             <div className="lg:col-span-2 space-y-6">
-              <h2 className="text-2xl md:text-3xl font-bold">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
                 Envoyez-moi un <span className="gradient-text">message</span>
               </h2>
               <p className="text-muted-foreground leading-relaxed">
@@ -172,7 +178,7 @@ export default function ContactPage() {
                 </Card>
               ) : (
                 <Card className="shadow-xl shadow-black/[0.03] dark:shadow-black/[0.1]">
-                  <CardContent className="p-8">
+                  <CardContent className="p-5 sm:p-8">
                     <form onSubmit={handleSubmit} className="space-y-5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-2">

@@ -1,9 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BookOpen, PenLine, GraduationCap, Globe, Lightbulb, Quote, Sparkles, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
+import { ArrowRight, BookOpen, PenLine, GraduationCap, Globe, Lightbulb, Quote, Sparkles, MapPin, MessageCircle, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 const domains = [
   {
@@ -38,136 +37,94 @@ const domains = [
 export default function Home() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative min-h-[92vh] flex items-center overflow-hidden -mt-20">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="absolute inset-0 noise-texture" />
-        <div className="absolute top-0 left-0 w-[40rem] h-[40rem] bg-primary/[0.03] rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-[35rem] h-[35rem] bg-violet-500/[0.03] rounded-full blur-[100px] translate-x-1/3 translate-y-1/3" />
+      {/* Hero — Full-screen cinematic with background image */}
+      <section className="relative min-h-screen flex items-center overflow-hidden -mt-20">
+        {/* Background image */}
+        <Image
+          src="/images/profil.jpg"
+          alt=""
+          fill
+          className="object-cover object-top"
+          priority
+        />
+        {/* Dark gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+        {/* Subtle color accent */}
+        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-primary/20 rounded-full blur-[150px] -translate-x-1/2 translate-y-1/3" />
 
-        <div className="relative container mx-auto px-4 py-20 md:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            <div className="order-2 lg:order-1 lg:col-span-7 space-y-8">
-              <div className="animate-in">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-sm text-primary shimmer">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span className="font-medium">Philosophe · Politologue · Entrepreneur</span>
-                </div>
-              </div>
-
-              <div className="animate-in-delay-1">
-                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[1.02] text-shadow-sm">
-                  Nsondey
-                  <br />
-                  <span className="gradient-text">Monsengo</span>
-                </h1>
-              </div>
-
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl animate-in-delay-2">
-                Assistant scientifique à l&apos;<strong className="text-foreground font-semibold">Université Loyola du Congo</strong>.
-                Fondateur de l&apos;institut{" "}
-                <strong className="text-foreground font-semibold">Opinion du Peuple</strong>.
-              </p>
-
-              <div className="flex items-center gap-3 text-sm text-muted-foreground animate-in-delay-2">
-                <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <MapPin className="h-3.5 w-3.5" />
-                <span>Kinshasa, République Démocratique du Congo</span>
-              </div>
-
-              <div className="flex flex-wrap gap-4 pt-2 animate-in-delay-3">
-                <Button size="lg" className="px-7 h-12 shadow-lg shadow-primary/25 text-sm font-semibold" render={<Link href="/books" />}>
-                  <BookOpen className="mr-2 h-4 w-4" />
-                  Découvrir le livre
-                </Button>
-                <Button size="lg" variant="outline" className="px-7 h-12 text-sm font-semibold" render={<Link href="/blog" />}>
-                  <PenLine className="mr-2 h-4 w-4" />
-                  Lire le blog
-                </Button>
-              </div>
-
-              {/* Social proof */}
-              <div className="flex items-center gap-6 pt-6 animate-in-delay-4">
-                <a href="https://opiniondupeuple.cd" target="_blank" rel="noopener noreferrer"
-                   className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors">
-                  <Globe className="h-3.5 w-3.5" /> opiniondupeuple.cd <ArrowUpRight className="h-2.5 w-2.5" />
-                </a>
-                <a href="https://web.facebook.com/LeNsondey" target="_blank" rel="noopener noreferrer"
-                   className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors">
-                  <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                  Facebook <ArrowUpRight className="h-2.5 w-2.5" />
-                </a>
+        <div className="relative container mx-auto px-4 pt-28 pb-20 sm:pt-32 sm:pb-28">
+          <div className="max-w-3xl space-y-8">
+            <div className="animate-in">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-sm text-white/90">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span className="font-medium">Philosophe · Politologue · Entrepreneur</span>
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center">
-              <div className="relative animate-in">
-                {/* Outer decorative circle */}
-                <div className="absolute -inset-10 rounded-full border border-dashed border-primary/10" style={{ animation: "spin-slow 40s linear infinite" }} />
-                <div className="absolute -inset-6 rounded-full border border-primary/10" style={{ animation: "pulse-ring 3s ease-out infinite" }} />
-                <div className="absolute -inset-16 rounded-full border border-primary/5" style={{ animation: "pulse-ring 3s ease-out infinite 1.5s" }} />
+            <div className="animate-in-delay-1">
+              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.02] text-white">
+                Nsondey
+                <br />
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-300 via-primary-foreground to-indigo-300">Monsengo</span>
+              </h1>
+            </div>
 
-                {/* Glow behind photo */}
-                <div className="absolute -inset-8 rounded-full bg-gradient-to-tr from-primary/30 via-violet-500/15 to-transparent blur-3xl" />
+            <p className="text-lg md:text-xl text-white/70 leading-relaxed max-w-xl animate-in-delay-2">
+              Assistant scientifique à l&apos;<strong className="text-white font-semibold">Université Loyola du Congo</strong>.
+              Fondateur de l&apos;institut{" "}
+              <strong className="text-white font-semibold">Opinion du Peuple</strong>.
+            </p>
 
-                {/* Photo */}
-                <div
-                  className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[22rem] lg:h-[22rem] rounded-full overflow-hidden ring-[3px] ring-background shadow-2xl shadow-primary/15"
-                  style={{ animation: "float 6s ease-in-out infinite" }}
-                >
-                  <Image
-                    src="/images/profil.jpg"
-                    alt="Nsondey Monsengo"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
+            <div className="flex items-center gap-3 text-sm text-white/50 animate-in-delay-2">
+              <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <MapPin className="h-3.5 w-3.5" />
+              <span>Kinshasa, République Démocratique du Congo</span>
+            </div>
 
-                {/* Floating badges */}
-                <div className="absolute -bottom-3 -right-3 bg-card/95 backdrop-blur-sm border shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-2.5"
-                     style={{ animation: "float 5s ease-in-out 1s infinite" }}>
-                  <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                    <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-muted-foreground">Fondateur</p>
-                    <p className="text-xs font-bold">Opinion du Peuple</p>
-                  </div>
-                </div>
+            <div className="flex flex-wrap gap-4 pt-2 animate-in-delay-3">
+              <Button size="lg" className="px-7 h-13 shadow-xl text-sm font-semibold" render={<Link href="/books" />}>
+                <BookOpen className="mr-2 h-4 w-4" />
+                Découvrir le livre
+              </Button>
+              <Button size="lg" variant="outline" className="px-7 h-13 text-sm font-semibold border-white/20 text-white hover:bg-white/10 bg-white/5 backdrop-blur-sm" render={<Link href="/blog" />}>
+                <PenLine className="mr-2 h-4 w-4" />
+                Lire le blog
+              </Button>
+            </div>
 
-                <div className="absolute -top-2 -left-4 bg-card/95 backdrop-blur-sm border shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-2.5"
-                     style={{ animation: "float 5s ease-in-out 2s infinite" }}>
-                  <div className="h-8 w-8 rounded-lg bg-violet-500/10 flex items-center justify-center">
-                    <GraduationCap className="h-4 w-4 text-violet-600 dark:text-violet-400" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-muted-foreground">Assistant</p>
-                    <p className="text-xs font-bold">ULC</p>
-                  </div>
-                </div>
-              </div>
+            {/* Social links */}
+            <div className="flex items-center gap-6 pt-4 animate-in-delay-4">
+              <a href="https://opiniondupeuple.cd" target="_blank" rel="noopener noreferrer"
+                 className="flex items-center gap-1.5 text-xs font-medium text-white/50 hover:text-white transition-colors">
+                <Globe className="h-3.5 w-3.5" /> opiniondupeuple.cd <ArrowUpRight className="h-2.5 w-2.5" />
+              </a>
+              <a href="https://web.facebook.com/LeNsondey" target="_blank" rel="noopener noreferrer"
+                 className="flex items-center gap-1.5 text-xs font-medium text-white/50 hover:text-white transition-colors">
+                <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Facebook <ArrowUpRight className="h-2.5 w-2.5" />
+              </a>
             </div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground/50">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-white/40">
           <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Découvrir</span>
-          <div className="w-px h-8 bg-gradient-to-b from-muted-foreground/30 to-transparent" />
+          <ChevronDown className="h-4 w-4 animate-bounce" />
         </div>
       </section>
 
       {/* Domains Section */}
-      <section className="py-28 md:py-36 relative overflow-hidden">
+      <section className="py-16 sm:py-28 md:py-36 relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-40" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60rem] h-[30rem] bg-primary/[0.02] rounded-full blur-[100px]" />
         <div className="relative container mx-auto px-4">
-          <div className="text-center mb-20 max-w-2xl mx-auto">
+          <div className="text-center mb-16 sm:mb-20 max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-xs font-semibold text-primary uppercase tracking-wider mb-6">
               Expertise
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
               Trois domaines,{" "}
               <span className="gradient-text">une vision</span>
             </h2>
@@ -203,159 +160,180 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Book Showcase */}
-      <section className="relative py-28 md:py-36 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-muted/60 via-muted/30 to-background" />
+      {/* Book Showcase — image background */}
+      <section className="relative py-20 sm:py-28 md:py-36 overflow-hidden">
+        {/* Background image (blurred book) */}
+        <Image
+          src="/images/book.jpg"
+          alt=""
+          fill
+          className="object-cover blur-sm scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/70 to-black/50" />
         <div className="absolute inset-0 noise-texture" />
+
         <div className="relative container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center max-w-6xl mx-auto">
             {/* Book visual */}
             <div className="flex justify-center">
-              <div className="relative">
-                <div className="absolute -inset-8 bg-gradient-to-tr from-primary/10 via-violet-500/5 to-transparent blur-3xl rounded-3xl" />
-                <div className="relative bg-gradient-to-br from-primary/[0.08] via-card to-violet-500/[0.04] rounded-3xl border p-12 md:p-16 shadow-2xl shadow-primary/5">
-                  <div className="w-40 h-56 md:w-48 md:h-64 mx-auto rounded-xl shadow-2xl relative overflow-hidden">
+              <div className="relative group" style={{ perspective: "1000px" }}>
+                <div className="absolute -inset-12 bg-gradient-to-tr from-primary/20 via-violet-500/10 to-transparent blur-3xl rounded-3xl opacity-60" />
+                <div className="transition-transform duration-700 group-hover:[transform:rotateY(-5deg)]" style={{ transformStyle: "preserve-3d" }}>
+                  <div className="w-48 h-68 sm:w-56 sm:h-80 md:w-64 md:h-[22rem] rounded-r-xl rounded-l-sm shadow-2xl shadow-black/40 relative overflow-hidden ring-1 ring-white/10">
                     <Image
                       src="/images/book1.jpg"
                       alt="Le Résistantialisme ou la Philosophie de la Résistance"
                       fill
                       className="object-cover"
                     />
+                    <div className="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/30 to-transparent" />
                   </div>
-                  {/* Decorative elements around book */}
-                  <div className="absolute top-6 right-6 w-16 h-16 border border-primary/10 rounded-full" />
-                  <div className="absolute bottom-6 left-6 w-10 h-10 bg-primary/5 rounded-lg rotate-12" />
                 </div>
               </div>
             </div>
 
             {/* Book text */}
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-xs font-semibold text-primary uppercase tracking-wider">
+            <div className="space-y-6 sm:space-y-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white/80 uppercase tracking-wider">
                 Nouveau livre
               </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-white">
                 Le Résistantialisme
                 <br />
-                <span className="gradient-text-warm">ou la Philosophie de la Résistance</span>
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-300 to-indigo-300">ou la Philosophie de la Résistance</span>
               </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed">
+              <p className="text-white/60 text-base sm:text-lg leading-relaxed">
                 Un ouvrage fondateur qui explore la philosophie de la résistance
                 comme posture intellectuelle et citoyenne. Une réflexion originale
                 sur le rôle de la résistance dans la construction d&apos;une société plus juste.
               </p>
               <div className="flex items-center gap-6">
                 <div>
-                  <p className="text-3xl font-bold gradient-text">2 500 FC</p>
+                  <p className="text-3xl font-bold text-white">2 500 FC</p>
                 </div>
-                <div className="h-8 w-px bg-border" />
+                <div className="h-8 w-px bg-white/20" />
                 <div>
-                  <p className="text-sm text-muted-foreground">280 pages</p>
-                  <p className="text-sm text-muted-foreground">Livraison à Kinshasa</p>
+                  <p className="text-sm text-white/50">280 pages</p>
+                  <p className="text-sm text-white/50">Livraison à Kinshasa</p>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Button size="lg" className="h-12 px-8 shadow-lg shadow-primary/20 font-semibold" render={<Link href="/books/le-resistantialisme-philosophie-resistance" />}>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2">
+                <Button size="lg" className="h-12 px-8 shadow-lg font-semibold w-full sm:w-auto" render={<Link href="/books/le-resistantialisme-philosophie-resistance" />}>
                   Commander le livre
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                {/* <Button size="lg" variant="outline" className="h-12 px-6 bg-[#25D366]/10 border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366]/20 hover:text-[#1da851]"
+                <Button size="lg" variant="outline" className="h-12 px-6 bg-[#25D366]/15 border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366]/25 font-semibold w-full sm:w-auto"
                   render={<a href="https://wa.me/243819689597?text=Bonjour%2C%20je%20souhaite%20commander%20le%20livre%20Le%20R%C3%A9sistantialisme." target="_blank" rel="noopener noreferrer" />}>
                   <MessageCircle className="mr-2 h-4 w-4" />
                   WhatsApp
-                </Button> */}
+                </Button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quote */}
-      <section className="relative py-28 md:py-36 overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
+      {/* Quote — with background image */}
+      <section className="relative py-20 sm:py-28 md:py-36 overflow-hidden">
+        <Image
+          src="/images/profil2.jpg"
+          alt=""
+          fill
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+
         <div className="relative container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="relative bg-card/80 backdrop-blur-sm rounded-[2rem] border p-12 md:p-20 shadow-xl shimmer">
-              <Quote className="absolute top-8 left-10 h-16 w-16 text-primary/[0.07]" />
-              <Quote className="absolute bottom-8 right-10 h-16 w-16 text-primary/[0.07] rotate-180" />
-              <div className="text-center space-y-8 relative">
-                <p className="text-2xl md:text-3xl lg:text-4xl font-heading font-medium leading-snug text-foreground/90">
-                  &laquo; Chaque opinion compte dans la construction d&apos;une
-                  démocratie solide. La philosophie nous donne les outils pour
-                  penser avec rigueur et agir avec <span className="gradient-text">conscience</span>. &raquo;
-                </p>
-                <div className="flex items-center justify-center gap-4">
-                  <div className="h-12 w-12 rounded-full overflow-hidden ring-2 ring-primary/20">
-                    <Image src="/images/profil.jpg" alt="Nsondey" width={48} height={48} className="object-cover w-full h-full" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-sm font-bold">Nsondey Monsengo</p>
-                    <p className="text-xs text-muted-foreground">Fondateur · Opinion du Peuple</p>
-                  </div>
-                </div>
+          <div className="max-w-4xl mx-auto text-center space-y-8">
+            <Quote className="h-12 w-12 sm:h-16 sm:w-16 text-white/15 mx-auto" />
+            <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-heading font-medium leading-snug text-white/90">
+              &laquo; Chaque opinion compte dans la construction d&apos;une
+              démocratie solide. La philosophie nous donne les outils pour
+              penser avec rigueur et agir avec <span className="text-violet-300">conscience</span>. &raquo;
+            </p>
+            <div className="flex items-center justify-center gap-4 pt-4">
+              <div className="h-12 w-12 rounded-full overflow-hidden ring-2 ring-white/20">
+                <Image src="/images/profil.jpg" alt="Nsondey" width={48} height={48} className="object-cover w-full h-full" />
+              </div>
+              <div className="text-left">
+                <p className="text-sm font-bold text-white">Nsondey Monsengo</p>
+                <p className="text-xs text-white/50">Fondateur · Opinion du Peuple</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-28 md:py-36 relative overflow-hidden">
+      {/* CTA Section — with profile image background */}
+      <section className="py-16 sm:py-28 md:py-36 relative overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-20" />
         <div className="relative container mx-auto px-4">
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-xs font-semibold text-primary uppercase tracking-wider mb-6">
               Explorer
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
               Contenus &amp; <span className="gradient-text">Publications</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {/* Blog card with image */}
             <Link href="/blog" className="group block">
-              <Card className="relative h-full hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 overflow-hidden border-transparent hover:border-primary/15">
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <CardContent className="relative p-10 lg:p-12">
-                  <div className="flex items-start justify-between mb-8">
-                    <div className="h-14 w-14 rounded-2xl bg-violet-500/10 dark:bg-violet-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <PenLine className="h-7 w-7 text-violet-600 dark:text-violet-400" />
+              <div className="relative h-full rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500">
+                <div className="absolute inset-0 bg-gradient-to-br from-violet-600 to-indigo-700" />
+                <div className="absolute inset-0 noise-texture" />
+                <div className="relative p-7 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[20rem]">
+                  <div className="flex items-start justify-between">
+                    <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-white/15 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <PenLine className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                     </div>
-                    <ArrowUpRight className="h-5 w-5 text-muted-foreground/30 group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowUpRight className="h-5 w-5 text-white/30 group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">Blog</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Articles et analyses sur la philosophie, la politique et l&apos;entrepreneuriat en Afrique.
-                  </p>
-                  <div className="mt-8 pt-6 border-t border-border/50">
-                    <span className="text-sm font-semibold text-primary flex items-center gap-2">
-                      Explorer les articles <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
+                  <div>
+                    <h3 className="text-2xl font-bold mb-3 text-white">Blog</h3>
+                    <p className="text-white/70 leading-relaxed">
+                      Articles et analyses sur la philosophie, la politique et l&apos;entrepreneuriat en Afrique.
+                    </p>
+                    <div className="mt-6 pt-6 border-t border-white/15">
+                      <span className="text-sm font-semibold text-white flex items-center gap-2">
+                        Explorer les articles <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </Link>
 
+            {/* About card with image */}
             <Link href="/about" className="group block">
-              <Card className="relative h-full hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 overflow-hidden border-transparent hover:border-primary/15">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <CardContent className="relative p-10 lg:p-12">
-                  <div className="flex items-start justify-between mb-8">
-                    <div className="h-14 w-14 rounded-2xl bg-blue-500/10 dark:bg-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Sparkles className="h-7 w-7 text-blue-600 dark:text-blue-400" />
+              <div className="relative h-full rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500">
+                <Image
+                  src="/images/profil2.jpg"
+                  alt=""
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+                <div className="relative p-7 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[20rem]">
+                  <div className="flex items-start justify-between">
+                    <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                     </div>
-                    <ArrowUpRight className="h-5 w-5 text-muted-foreground/30 group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                    <ArrowUpRight className="h-5 w-5 text-white/30 group-hover:text-white group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">À propos</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Parcours, mission et valeurs d&apos;un intellectuel engagé pour la transformation de la société.
-                  </p>
-                  <div className="mt-8 pt-6 border-t border-border/50">
-                    <span className="text-sm font-semibold text-primary flex items-center gap-2">
-                      Découvrir le parcours <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
+                  <div>
+                    <h3 className="text-2xl font-bold mb-3 text-white">À propos</h3>
+                    <p className="text-white/70 leading-relaxed">
+                      Parcours, mission et valeurs d&apos;un intellectuel engagé pour la transformation de la société.
+                    </p>
+                    <div className="mt-6 pt-6 border-t border-white/15">
+                      <span className="text-sm font-semibold text-white flex items-center gap-2">
+                        Découvrir le parcours <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </Link>
           </div>
         </div>

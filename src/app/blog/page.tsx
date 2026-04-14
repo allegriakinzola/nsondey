@@ -62,18 +62,23 @@ export default function BlogPage() {
 
   return (
     <>
-      {/* Page header */}
-      <section className="relative border-b overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="absolute inset-0 noise-texture" />
-        <div className="relative container mx-auto px-4 py-16 md:py-24">
+      {/* Page header — image background */}
+      <section className="relative overflow-hidden -mt-20">
+        <Image
+          src="/images/profil2.jpg"
+          alt=""
+          fill
+          className="object-cover blur-[2px] scale-105"
+        />
+        <div className="absolute inset-0 bg-black/70" />
+        <div className="relative container mx-auto px-4 pt-32 pb-12 sm:pt-36 sm:pb-16 md:pb-20">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-sm text-primary mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-sm text-white/90 mb-6">
               <PenLine className="h-3.5 w-3.5" />
               <span className="font-medium">Articles &amp; Réflexions</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Blog</h1>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">Blog</h1>
+            <p className="text-lg text-white/60 max-w-xl mx-auto">
               Articles et réflexions sur la philosophie, la politique et
               l&apos;entrepreneuriat en Afrique.
             </p>
@@ -81,7 +86,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-16 md:py-24">
+      <div className="container mx-auto px-4 py-10 sm:py-16 md:py-24">
         <div className="max-w-5xl mx-auto">
           {/* Featured article */}
           {featured && (
@@ -99,20 +104,20 @@ export default function BlogPage() {
                         </div>
                       )}
                     </div>
-                    <div className="p-8 md:p-10 lg:p-12 flex flex-col justify-center">
+                    <div className="p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-center">
                       <div className="flex items-center gap-3 mb-4">
                         <span className={`text-xs font-semibold px-3 py-1 rounded-full ${categoryColors[featured.category]}`}>
                           {featured.category}
                         </span>
                         <span className="text-xs text-muted-foreground">Article vedette</span>
                       </div>
-                      <h2 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-primary transition-colors leading-tight">
+                      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 group-hover:text-primary transition-colors leading-tight">
                         {featured.title}
                       </h2>
                       <p className="text-muted-foreground leading-relaxed mb-6">
                         {featured.excerpt}
                       </p>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0">
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1"><CalendarDays className="h-3 w-3" />{formatDate(featured.createdAt)}</span>
                           <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{featured.readTime}</span>
@@ -143,7 +148,7 @@ export default function BlogPage() {
                         </span>
                       )}
                     </div>
-                    <div className="p-7">
+                    <div className="p-5 sm:p-7">
                       <div className="flex items-center gap-3 mb-3">
                         <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${categoryColors[article.category] || "bg-secondary text-secondary-foreground"}`}>
                           {article.category}

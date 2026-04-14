@@ -17,87 +17,79 @@ const highlights = [
 export default function BooksPage() {
   return (
     <>
-      {/* Hero section for the single book */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="absolute inset-0 noise-texture" />
-        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-violet-500/[0.03] rounded-full blur-[100px]" />
-        <div className="absolute top-0 right-0 w-[25rem] h-[25rem] bg-primary/[0.04] rounded-full blur-[80px]" />
+      {/* Hero — cinematic image background */}
+      <section className="relative min-h-[70vh] sm:min-h-[80vh] flex items-center overflow-hidden -mt-20">
+        <Image
+          src="/images/book.jpg"
+          alt=""
+          fill
+          className="object-cover blur-[3px] scale-110"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+        <div className="absolute bottom-0 right-0 w-[25rem] h-[25rem] bg-primary/15 rounded-full blur-[120px]" />
 
-        <div className="relative container mx-auto px-4 py-20 md:py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center max-w-6xl mx-auto">
-            {/* Book visual */}
-            <div className="flex justify-center order-1">
-              <div className="relative group">
-                {/* Glow */}
-                <div className="absolute -inset-12 bg-gradient-to-tr from-primary/15 via-violet-500/10 to-transparent blur-3xl rounded-3xl opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
-
-                {/* 3D book effect */}
-                <div className="relative" style={{ perspective: "1000px" }}>
-                  <div className="relative transition-transform duration-700 group-hover:[transform:rotateY(-5deg)]" style={{ transformStyle: "preserve-3d" }}>
-                    {/* Book cover */}
-                    <div className="w-56 h-80 md:w-64 md:h-[22rem] rounded-r-xl rounded-l-sm shadow-2xl shadow-primary/20 relative overflow-hidden">
-                      <Image
-                        src="/images/book1.jpg"
-                        alt="Le Résistantialisme ou la Philosophie de la Résistance"
-                        fill
-                        className="object-cover"
-                        priority
-                      />
-                      {/* Spine highlight */}
-                      <div className="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/20 to-transparent" />
-                    </div>
-
-                    {/* Book spine shadow */}
-                    <div className="absolute -left-1 top-2 bottom-2 w-2 bg-gradient-to-r from-primary/60 to-primary/30 rounded-l-sm" style={{ transform: "translateZ(-2px)" }} />
+        <div className="relative container mx-auto px-4 pt-28 pb-16 sm:pt-32 sm:pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-20 items-center max-w-6xl mx-auto">
+            {/* Book cover */}
+            <div className="flex justify-center order-2 lg:order-1">
+              <div className="relative group" style={{ perspective: "1000px" }}>
+                <div className="absolute -inset-12 bg-gradient-to-tr from-primary/20 via-violet-500/10 to-transparent blur-3xl rounded-3xl opacity-60" />
+                <div className="transition-transform duration-700 group-hover:[transform:rotateY(-5deg)]" style={{ transformStyle: "preserve-3d" }}>
+                  <div className="w-44 h-64 sm:w-56 sm:h-80 md:w-64 md:h-[22rem] rounded-r-xl rounded-l-sm shadow-2xl shadow-black/50 relative overflow-hidden ring-1 ring-white/10">
+                    <Image
+                      src="/images/book1.jpg"
+                      alt="Le Résistantialisme ou la Philosophie de la Résistance"
+                      fill
+                      className="object-cover"
+                    />
+                    <div className="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/30 to-transparent" />
                   </div>
+                  <div className="absolute -left-1 top-2 bottom-2 w-2 bg-gradient-to-r from-white/10 to-transparent rounded-l-sm" style={{ transform: "translateZ(-2px)" }} />
                 </div>
-
-                {/* Floating decorative elements */}
-                <div className="absolute -top-6 -right-6 w-20 h-20 border border-primary/10 rounded-full" style={{ animation: "float 5s ease-in-out infinite" }} />
-                <div className="absolute -bottom-4 -left-8 w-14 h-14 bg-primary/5 rounded-xl rotate-12" style={{ animation: "float 6s ease-in-out 1s infinite" }} />
               </div>
             </div>
 
             {/* Book text */}
-            <div className="space-y-8 order-2">
+            <div className="space-y-6 sm:space-y-8 order-1 lg:order-2">
               <div className="animate-in">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5 border border-primary/10 text-xs font-semibold text-primary uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white/80 uppercase tracking-wider">
                   <BookOpen className="h-3 w-3" /> Publication
                 </div>
               </div>
 
               <div className="animate-in-delay-1">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05]">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-white">
                   Le Résistantialisme
                   <br />
-                  <span className="gradient-text-warm text-3xl md:text-4xl lg:text-5xl">ou la Philosophie de la Résistance</span>
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-300 to-indigo-300 text-2xl sm:text-3xl md:text-4xl lg:text-5xl">ou la Philosophie de la Résistance</span>
                 </h1>
               </div>
 
-              <p className="text-lg text-muted-foreground leading-relaxed max-w-lg animate-in-delay-2">
+              <p className="text-base sm:text-lg text-white/60 leading-relaxed max-w-lg animate-in-delay-2">
                 Un ouvrage fondateur qui explore la philosophie de la résistance
                 comme posture intellectuelle et citoyenne, en s&apos;appuyant sur les
                 traditions philosophiques africaines et universelles.
               </p>
 
-              <div className="flex items-center gap-8 animate-in-delay-2">
+              <div className="flex items-center gap-5 sm:gap-8 animate-in-delay-2">
                 <div>
-                  <p className="text-4xl font-bold gradient-text">{formatPrice(2500)}</p>
+                  <p className="text-3xl sm:text-4xl font-bold text-white">{formatPrice(2500)}</p>
                 </div>
-                <div className="h-10 w-px bg-border" />
+                <div className="h-10 w-px bg-white/20" />
                 <div className="space-y-0.5">
-                  <p className="text-sm font-medium">Par Nsondey Monsengo</p>
-                  <p className="text-xs text-muted-foreground">280 pages · Livraison à Kinshasa</p>
+                  <p className="text-sm font-medium text-white/80">Par Nsondey Monsengo</p>
+                  <p className="text-xs text-white/50">280 pages · Livraison à Kinshasa</p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 pt-2 animate-in-delay-3">
-                <Button size="lg" className="h-13 px-8 shadow-lg shadow-primary/20 font-semibold text-sm" render={<Link href="/books/le-resistantialisme-philosophie-resistance" />}>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2 animate-in-delay-3">
+                <Button size="lg" className="h-12 sm:h-13 px-6 sm:px-8 shadow-xl font-semibold text-sm w-full sm:w-auto" render={<Link href="/books/le-resistantialisme-philosophie-resistance" />}>
                   Commander maintenant
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <Button size="lg" variant="outline" className="h-13 px-6 bg-[#25D366]/10 border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366]/20 hover:text-[#1da851] font-semibold text-sm"
+                <Button size="lg" variant="outline" className="h-12 sm:h-13 px-6 bg-[#25D366]/15 border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366]/25 font-semibold text-sm w-full sm:w-auto"
                   render={<a href="https://wa.me/243819689597?text=Bonjour%2C%20je%20souhaite%20commander%20le%20livre%20Le%20R%C3%A9sistantialisme." target="_blank" rel="noopener noreferrer" />}>
                   <MessageCircle className="mr-2 h-4 w-4" />
                   Commander via WhatsApp
@@ -128,7 +120,7 @@ export default function BooksPage() {
       </section>
 
       {/* About the book */}
-      <section className="py-24 md:py-32 relative">
+      <section className="py-16 sm:py-24 md:py-32 relative">
         <div className="absolute inset-0 grid-pattern opacity-30" />
         <div className="relative container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
@@ -139,7 +131,7 @@ export default function BooksPage() {
               </h2>
             </div>
 
-            <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
+            <div className="space-y-6 sm:space-y-8 text-base sm:text-lg text-muted-foreground leading-relaxed">
               <p>
                 <strong className="text-foreground">Le Résistantialisme</strong> est bien plus qu&apos;un ouvrage académique.
                 C&apos;est un manifeste intellectuel qui redéfinit la résistance non pas comme une simple opposition,

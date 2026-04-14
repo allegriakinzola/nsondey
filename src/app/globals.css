@@ -123,6 +123,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden;
   }
   html {
     @apply font-sans;
@@ -278,6 +279,30 @@
   .animate-in-delay-4 {
     animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
   }
+  .animate-in-delay-5 {
+    animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  }
+  .hero-blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: morphBlob 8s ease-in-out infinite;
+  }
+  .hero-ring {
+    animation: spin-slow 25s linear infinite;
+  }
+  .hero-ring-reverse {
+    animation: spin-slow 35s linear infinite reverse;
+  }
+  .glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  .line-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: lineDraw 2s ease-out 0.5s forwards;
+  }
+  .stagger-fade-1 { animation: fadeScale 0.5s ease-out 0.1s both; }
+  .stagger-fade-2 { animation: fadeScale 0.5s ease-out 0.2s both; }
+  .stagger-fade-3 { animation: fadeScale 0.5s ease-out 0.3s both; }
 }
 
 @keyframes slideUp {
@@ -325,4 +350,25 @@
 @keyframes gradient-shift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
+}
+
+@keyframes morphBlob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+  75% { border-radius: 60% 30% 60% 40% / 70% 40% 50% 60%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes lineDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }

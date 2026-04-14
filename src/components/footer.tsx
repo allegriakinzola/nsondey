@@ -40,10 +40,10 @@ export function Footer() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-muted/20 to-muted/50" />
       <div className="relative container mx-auto px-4">
         {/* Top section */}
-        <div className="py-16 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+        <div className="py-10 sm:py-16 md:py-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
             {/* Brand */}
-            <div className="lg:col-span-5">
+            <div className="sm:col-span-2 lg:col-span-5">
               <div className="flex items-center gap-2.5 mb-5">
                 <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-primary to-violet-600 flex items-center justify-center">
                   <Sparkles className="h-3.5 w-3.5 text-white" />
@@ -75,7 +75,7 @@ export function Footer() {
             </div>
 
             {/* Navigation */}
-            <div className="lg:col-span-3">
+            <div className="sm:col-span-1 lg:col-span-3">
               <h4 className="text-xs font-semibold mb-5 uppercase tracking-[0.15em] text-foreground/60">Navigation</h4>
               <ul className="space-y-3">
                 {navLinks.map((link) => (
@@ -89,7 +89,7 @@ export function Footer() {
             </div>
 
             {/* External links */}
-            <div className="lg:col-span-4">
+            <div className="sm:col-span-1 lg:col-span-4">
               <h4 className="text-xs font-semibold mb-5 uppercase tracking-[0.15em] text-foreground/60">Liens externes</h4>
               <ul className="space-y-3">
                 <li>
